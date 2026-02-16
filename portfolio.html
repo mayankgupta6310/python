@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mayank Gupta — Portfolio</title>
+  <meta name="description" content="Personal portfolio website of Mayank Gupta — Web Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0d10;
+      --panel: #11151a;
+      --text: #e6edf3;
+      --muted: #9aa4af;
+      --brand: #6ad8ff;
+      --brand-2: #8fffda;
+      --accent: linear-gradient(135deg,var(--brand),var(--brand-2));
+      --ring: rgba(106,216,255,0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-lg: 24px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg: #f6f7fb; --panel: #ffffff; --text:#0b1220; --muted:#5d6b7b; --ring: rgba(58,113,255,.25)}
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--text); background: radial-gradient(1200px 600px at 80% -10%, rgba(106,216,255,.15), transparent 60%), radial-gradient(1200px 600px at 10% 110%, rgba(143,255,218,.16), transparent 60%), var(--bg);}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:saturate(140%) blur(10px); background:color-mix(in oklab, var(--bg), transparent 35%); z-index:50; border-bottom:1px solid color-mix(in oklab, var(--text), transparent 92%)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800}
+    .logo{width:36px; height:36px; border-radius:10px; background:var(--accent); box-shadow:0 6px 22px var(--ring)}
+    .nav ul{display:flex; gap:22px; list-style:none; margin:0; padding:0}
+    .nav a.navlink{opacity:.9}
+    .nav a.navlink:hover{opacity:1}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:999px; border:1px solid color-mix(in oklab, var(--text), transparent 86%); background:color-mix(in oklab, var(--panel), transparent 10%); box-shadow:var(--shadow); transition:.2s}
+    .btn:hover{transform:translateY(-1px)}
+    .ghost{background:transparent; box-shadow:none}
+    .primary{background:var(--accent); color:#003441; border:none}
+    .menu-btn{display:none}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.15fr .85fr; gap:36px; padding:56px 0 28px}
+    .tag{display:inline-flex; align-items:center; gap:10px; font-size:.9rem; color:var(--muted); border:1px dashed color-mix(in oklab, var(--text), transparent 80%); padding:8px 12px; border-radius:999px}
+    h1{font-size:clamp(2.1rem, 1rem + 3.5vw, 3.6rem); line-height:1.05; margin:14px 0}
+    .lead{font-size:1.1rem; color:var(--muted)}
+    .cta{display:flex; gap:14px; margin-top:22px; flex-wrap:wrap}
+    .hero-visual{position:relative;}
+    .blob{position:absolute; inset:auto 0 0 auto; width:72%; height:72%; border-radius:30% 70% 67% 33% / 30% 29% 71% 70%; background:radial-gradient(closest-corner at 30% 30%, rgba(106,216,255,.55), transparent 70%), radial-gradient(closest-corner at 80% 70%, rgba(143,255,218,.55), transparent 70%), color-mix(in oklab, var(--panel), transparent 0%); filter:drop-shadow(0 20px 50px rgba(0,0,0,.35))}
+    .avatar{position:relative; aspect-ratio:1/1; width:min(380px, 95%); border-radius:var(--radius-lg); overflow:hidden; border: 1px solid color-mix(in oklab, var(--text), transparent 86%); }
+    .img{border-radius:5px;}
+    .avatar > div{position:absolute; inset:0; display:grid; place-items:center; background:
+      radial-gradient(300px 220px at 70% 30%, rgba(106,216,255,.15), transparent 60%),
+      radial-gradient(300px 220px at 20% 80%, rgba(143,255,218,.12), transparent 60%),
+      linear-gradient(180deg, color-mix(in oklab, var(--panel), transparent 0%), color-mix(in oklab, var(--panel), transparent 0%));
+      color:var(--muted);
+      font-weight:600
+    }
+
+    /* Sections */
+    section{padding:56px 0}
+    .section-head{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px}
+    .section-head h2{margin:0; font-size:clamp(1.4rem, .9rem + 2vw, 2rem)}
+    .grid{display:grid; gap:18px}
+
+    /* About */
+    .about{background:color-mix(in oklab, var(--panel), transparent 8%); border:1px solid color-mix(in oklab, var(--text), transparent 90%); border-radius:var(--radius); padding:22px}
+
+    /* Skills */
+    .skills{grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))}
+    .chip{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-radius:var(--radius-sm); border:1px solid color-mix(in oklab, var(--text), transparent 88%); background:color-mix(in oklab, var(--panel), transparent 6%)}
+    .meter{height:8px; width:46%; border-radius:999px; background:color-mix(in oklab, var(--text), transparent 92%); overflow:hidden}
+    .meter > i{display:block; height:100%; width:60%; background:var(--accent)}
+
+    /* Projects */
+    .projects{grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))}
+    .card{border:1px solid color-mix(in oklab, var(--text), transparent 88%); border-radius:var(--radius); overflow:hidden; background:color-mix(in oklab, var(--panel), transparent 6%); box-shadow:var(--shadow); display:flex; flex-direction:column}
+    .card .thumb{aspect-ratio: 16/10; background:
+      linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.25)),
+      repeating-linear-gradient(45deg, color-mix(in oklab, var(--text), transparent 93%) 0 6px, transparent 6px 12px),
+      radial-gradient(220px 120px at 70% 30%, rgba(106,216,255,.45), transparent 60%),
+      radial-gradient(220px 120px at 20% 80%, rgba(143,255,218,.45), transparent 60%),
+      #0e1319;
+      display:grid; place-items:center; color:var(--muted); font-weight:600
+    }
+    .card .body{padding:16px; display:flex; flex-direction:column; gap:12px}
+    .badges{display:flex; flex-wrap:wrap; gap:8px}
+    .badge{font-size:.8rem; border:1px solid color-mix(in oklab, var(--text), transparent 88%); padding:6px 10px; border-radius:999px; color:var(--muted)}
+    .card .actions{margin-top:auto; display:flex; gap:10px}
+
+    /* Timeline */
+    .timeline{position:relative; padding-left:20px}
+    .timeline:before{content:""; position:absolute; left:8px; top:4px; bottom:4px; width:2px; background:color-mix(in oklab, var(--text), transparent 86%)}
+    .t-item{position:relative; margin-bottom:16px; padding-left:18px}
+    .t-item:before{content:""; position:absolute; left:-1px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--ring)}
+
+    /* Contact */
+    form{display:grid; gap:14px}
+    input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid color-mix(in oklab, var(--text), transparent 88%); background:color-mix(in oklab, var(--panel), transparent 6%); color:var(--text)}
+    textarea{min-height:120px; resize:vertical}
+    .form-row{display:grid; gap:14px; grid-template-columns:1fr 1fr}
+    .form-foot{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+
+    /* Footer */
+    footer{padding:28px 0 56px; color:var(--muted)}
+
+    /* Utilities */
+    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+    .hide-mobile{display:block}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:28px}
+      .blob{display:none}
+    }
+    @media (max-width: 720px){
+      .hide-mobile{display:none}
+      .form-row{grid-template-columns:1fr}
+      .nav ul{display:none}
+      .menu-btn{display:inline-flex}
+      .mobile-menu{display:none; position:absolute; left:0; right:0; top:62px; padding:16px; background:var(--panel); border-bottom:1px solid color-mix(in oklab, var(--text), transparent 88%)}
+      .mobile-menu a{display:block; padding:12px 6px; border-radius:10px}
+      .mobile-menu a:hover{background:color-mix(in oklab, var(--text), transparent 94%)}
+    }
+
+    /* Scroll reveal */
+    .reveal{opacity:0; transform:translateY(14px); transition: .6s ease}
+    .reveal.show{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Mayank Gupta</span>
+      </a>
+      <nav class="hide-mobile">
+        <ul>
+          <li><a class="navlink" href="#about">About</a></li>
+          <li><a class="navlink" href="#skills">Skills</a></li>
+          <li><a class="navlink" href="#projects">Projects</a></li>
+          <li><a class="navlink" href="#experience">Experience</a></li>
+          <li><a class="navlink" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex; gap:10px; align-items:center">
+        <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌗</button>
+        <a class="btn primary" href="#contact">Hire Me</a>
+        <button id="menuBtn" class="btn ghost menu-btn" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mobile-menu container" role="dialog" aria-modal="true" aria-label="Mobile Menu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero">
+      <div>
+        <span class="tag">Open to Opportunities · Web Developer</span>
+        <h1>Building clean, fast & delightful web experiences.</h1>
+        <p class="lead">I’m <strong>Mayank Gupta</strong>, a web developer focused on crafting modern, responsive sites and apps using HTML, CSS, JavaScript, and the MERN stack.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+          <a class="btn ghost" href="c:\Users\Mayank\OneDrive\Documents\AI_Model_for_Solar_Panel_Load_Prediction[1].pptx" download>Download Résumé</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- <div class="blob" aria-hidden="true"></div> -->
+        <figure class="avatar" aria-label="Portrait placeholder">
+          <img src="c:\Users\Mayank\OneDrive\Documents\Mayank1.jpg" alt="issue">
+          <!-- <div>Upload your photo here<br/><small>(replace this box with an image)</small></div> -->
+        </figure>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container reveal">
+      <div class="section-head">
+        <h2>About</h2>
+        <a class="btn ghost" href="#contact">Let’s Talk</a>
+      </div>
+      <div class="about">
+        <p>Hello! I love turning ideas into live websites. My approach balances <strong>clean design</strong>, <strong>accessible UX</strong>, and <strong>performant code</strong>. When I’m not shipping features, I’m exploring new JS tools and polishing side projects.</p>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); margin-top:12px; gap:12px">
+          <div class="chip"><span>🎯 Focus</span><span class="badge">Frontend · MERN</span></div>
+          <div class="chip"><span>📍 Location</span><span class="badge">India (IST)</span></div>
+          <div class="chip"><span>🗣 Languages</span><span class="badge">English · Hindi</span></div>
+          <div class="chip"><span>✅ Availability</span><span class="badge">Freelance/Full‑time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container reveal">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <span class="tag hide-mobile">Constantly learning ✨</span>
+      </div>
+      <div class="grid skills">
+        <div class="chip"><strong>HTML & Semantic Markup</strong><span class="meter"><i style="width:92%"></i></span></div>
+        <div class="chip"><strong>CSS, Flexbox & Grid</strong><span class="meter"><i style="width:88%"></i></span></div>
+        <div class="chip"><strong>JavaScript (ES6+)</strong><span class="meter"><i style="width:85%"></i></span></div>
+        <div class="chip"><strong>React / Next.js</strong><span class="meter"><i style="width:78%"></i></span></div>
+        <div class="chip"><strong>Node.js & Express</strong><span class="meter"><i style="width:75%"></i></span></div>
+        <div class="chip"><strong>MongoDB / SQL</strong><span class="meter"><i style="width:70%"></i></span></div>
+        <div class="chip"><strong>Git & GitHub</strong><span class="meter"><i style="width:82%"></i></span></div>
+        <div class="chip"><strong>Testing (Jest/Cypress)</strong><span class="meter"><i style="width:60%"></i></span></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container reveal">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <a class="btn ghost" href="https://github.com/" target="_blank" rel="noreferrer noopener">GitHub Profile ↗</a>
+      </div>
+      <div class="grid projects">
+        <article class="card">
+          <div class="thumb">Weatherly — Weather App</div>
+          <div class="body">
+            <h3 style="margin:0">Weatherly</h3>
+            <p class="lead">A minimal weather app fetching live data via Fetch API. Features geolocation, unit toggle, and offline cache.</p>
+            <div class="badges">
+              <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JS</span><span class="badge">API</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#" aria-label="Live demo of Weatherly">Live Demo</a>
+              <a class="btn ghost" href="#" aria-label="Source code of Weatherly">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">ShopLite — E‑commerce</div>
+          <div class="body">
+            <h3 style="margin:0">ShopLite</h3>
+            <p class="lead">A demo storefront with product grid, cart, and checkout UI. Built with localStorage and modular JS.</p>
+            <div class="badges">
+              <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JS</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#">Live Demo</a>
+              <a class="btn ghost" href="#">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">DevBlog — Markdown Blog</div>
+          <div class="body">
+            <h3 style="margin:0">DevBlog</h3>
+            <p class="lead">Blog template with client‑side search and code highlighting. Posts authored in Markdown.</p>
+            <div class="badges">
+              <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JS</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#">Live Demo</a>
+              <a class="btn ghost" href="#">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience / Timeline -->
+    <section id="experience" class="container reveal">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <span class="tag hide-mobile">Highlights</span>
+      </div>
+      <div class="timeline">
+        <div class="t-item">
+          <h3 style="margin:.2rem 0">Frontend Intern — Acme Tech</h3>
+          <p class="lead" style="margin:.2rem 0">Jun 2024 – Aug 2024 · Remote</p>
+          <p>Built reusable React components and improved Lighthouse performance from 72 → 95.</p>
+        </div>
+        <div class="t-item">
+          <h3 style="margin:.2rem 0">Freelance Projects</h3>
+          <p class="lead" style="margin:.2rem 0">2023 – Present</p>
+          <p>Delivered responsive websites for local businesses: portfolio, restaurant, and NGO sites.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container reveal">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <span class="tag hide-mobile">I usually reply in 24h</span>
+      </div>
+      <div class="grid" style="grid-template-columns: 1.2fr .8fr; align-items:start">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div>
+              <label class="sr" for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label class="sr" for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div>
+            <label class="sr" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+          </div>
+          <div class="form-foot">
+            <button class="btn primary" type="submit">Send Message</button>
+            <span id="formMsg" class="tag" aria-live="polite" style="display:none"></span>
+          </div>
+        </form>
+        <div class="about" role="complementary">
+          <p><strong>Email:</strong> <a href="mailto:mg2525152@gmail.com">hello@mayank.dev</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/mayank-gupta-403a03299?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">linkedin.com/in/mayank</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/mayankgupta6310">github.com/mayank</a></p>
+          <p><strong>Location:</strong> Lucknow, India · Open to remote</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px">
+        <small>© <span id="year"></span> Mayank Gupta. All rights reserved.</small>
+        <div style="display:flex; gap:10px">
+          <a class="btn ghost" href="#">↑ Back to top</a>
+          <a class="btn ghost" href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (persisted)
+    const themeBtn = document.getElementById('themeToggle');
+    const THEME_KEY = 'pref-theme-dark';
+    const applyTheme = () => {
+      const dark = localStorage.getItem(THEME_KEY) !== 'false';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      themeBtn.textContent = dark ? '🌙' : '☀️';
+    };
+    themeBtn.addEventListener('click', () => {
+      const current = localStorage.getItem(THEME_KEY);
+      localStorage.setItem(THEME_KEY, current === 'false' ? 'true' : 'false');
+      applyTheme();
+    });
+    if(localStorage.getItem(THEME_KEY) === null){ localStorage.setItem(THEME_KEY, 'true'); }
+    applyTheme();
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.style.display = 'none';
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Scroll reveal
+    const reveal = () => {
+      const els = document.querySelectorAll('.reveal');
+      const vh = window.innerHeight * 0.9;
+      els.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < vh) el.classList.add('show');
+      });
+    };
+    document.addEventListener('scroll', reveal); window.addEventListener('load', reveal);
+
+    // Contact form (basic client validation + mailto fallback)
+    const form = document.getElementById('contactForm');
+    const msgEl = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name')?.toString().trim();
+      const email = data.get('email')?.toString().trim();
+      const message = data.get('message')?.toString().trim();
+      if(!name || !email || !message){
+        notify('Please fill out all fields.');
+        return;
+      }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        notify('Please enter a valid email.');
+        return;
+      }
+      // Mailto fallback — replace with your backend/API as needed.
+      const subject = encodeURIComponent('Portfolio Contact — ' + name);
+      const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>');
+      window.location.href = `mailto:mg2525152@gmail.com?subject=${subject}&body=${body}`;
+      notify('Opening your email app…');
+      form.reset();
+    });
+    function notify(text){
+      msgEl.style.display='inline-flex';
+      msgEl.textContent = text;
+      setTimeout(()=>{ msgEl.style.display='none'; }, 3500);
+    }
+  </script>
+</body>
+</html>
