@@ -1,0 +1,31 @@
+.text-center{
+    text-align: center;
+}
+.container{
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* display:flex;
+    flex-direction: column; */
+}
+.button{
+    padding:30px;
+    border-radius:10px;
+    margin-left:20px;
+    /* font-size: 50px; */
+    font-size:larger;
+    border:2px solid;
+    cursor:pointer; 
+
+}
+.row{
+    margin:10px;
+    
+}
+input{
+    padding: 7px 100px;
+     width:180px;
+    border-radius: 5px;
+    border:2px solid black;
+    font-size:1rem;
+}
